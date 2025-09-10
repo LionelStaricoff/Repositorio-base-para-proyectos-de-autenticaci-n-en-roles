@@ -6,6 +6,7 @@ import com.mecatron.repositories.UserRepository;
 import com.mecatron.security.CustomUserDetailsService;
 import com.mecatron.security.TokenService;
 import com.mecatron.security.UserDetailsImpl;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -33,10 +34,6 @@ public class UserService implements CustomUserDetailsService {
     @Override
     public HttpHeaders login(LoginDto loginDto) {
         UserDetailsImpl user = userRepository.findByEmail(loginDto.email());
-      /*  UserEntity user = userRepository.findAll().stream()
-                .filter(u -> u.getEmail().equalsIgnoreCase(loginDto.email()))
-                .findFirst()
-                .orElse(null);*/
 
         if (!passwordEncoder.matches( loginDto.password(),user.getPassword()))
             throw new RuntimeException("Datos incorrectos");
@@ -53,5 +50,10 @@ public class UserService implements CustomUserDetailsService {
                 .build());
     }
 
+    @PostConstruct
+    private void cargarUsuarios(){
+        UserEntity user = UserEntity.builder().email("Lionhead@gmail.com").password(passwordEncoder.encode("Lionhead@gmail.com")).build();
+        userRepository.save(user);
+    }
 
 }
