@@ -37,7 +37,7 @@ class MecatronApplicationTests {
 		testRestTemplate = new TestRestTemplate(restTemplateBuilder);
 		headers = new HttpHeaders();
 		headers.setContentType(MediaType.APPLICATION_JSON);
-		LoginDto user = new LoginDto("Lionhead@gmail.com", "Lionhead01@gmail.com");
+		LoginDto user = new LoginDto("Lionhead@gmail.com", "Lionhead@gmail.com");
 
 		String json = """
                 {
@@ -71,7 +71,7 @@ class MecatronApplicationTests {
 	@Label("Agregar un nuevo usuario")
 	@Test
 	void createUSer() throws JsonProcessingException {
-		LoginDto user = new LoginDto(UUID.randomUUID() + "Lionhead@gmail.com", "Lionhead01@gmail.com");
+		LoginDto user = new LoginDto(UUID.randomUUID() + "Lionhead@gmail.com", "Lionhead@gmail.com");
 
 		String json = """
                 {
@@ -99,7 +99,7 @@ class MecatronApplicationTests {
 	@Label("Loguear un usuario")
 	@Test
 	void login() throws JsonProcessingException {
-		LoginDto user = new LoginDto("Lionhead@gmail.com", "Lionhead01@gmail.com");
+		LoginDto user = new LoginDto("Lionhead@gmail.com", "Lionhead@gmail.com");
 
 		String json = """
                 {
