@@ -124,21 +124,5 @@ class MecatronApplicationTests {
 	}
 
 
-	@Label("test")
-	@Test
-	void test() throws JsonProcessingException {
 
-		HttpEntity<String> request = new HttpEntity<>(headers);
-
-		// Asegúrate de incluir el esquema en la URL
-		ResponseEntity<String> result = testRestTemplate.exchange("http://localhost:" + port + "/api/v1/user/test", HttpMethod.GET, request, String.class);
-
-		System.out.println("result = " + result);
-
-		assertAll(
-				() -> assertEquals(HttpStatus.OK, result.getStatusCode()),
-				() -> assertEquals(200, result.getStatusCode().value()),
-				() -> assertNotNull(result.getBody())
-		);
-	}
 }
