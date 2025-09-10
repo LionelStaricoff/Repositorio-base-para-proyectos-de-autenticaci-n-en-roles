@@ -22,4 +22,7 @@ public class RoleEntity {
     @Column(name = "name")
     private String name;
 
+    public RoleEntity(String _name) {
+        this.name = _name;
+    }
 }

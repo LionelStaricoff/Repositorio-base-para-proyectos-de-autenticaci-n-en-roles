@@ -5,6 +5,7 @@ import lombok.*;
 import org.hibernate.annotations.NotFound;
 import org.hibernate.annotations.NotFoundAction;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity(name = "UserEntity")
@@ -39,13 +40,14 @@ public class UserEntity {
     @Builder.Default
     private boolean enabled = true;
 
+    @Builder.Default
     @NotFound(action = NotFoundAction.IGNORE)
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.EAGER,cascade = CascadeType.ALL)
     @JoinTable(
             name = "user_roles",
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
-    private Set<RoleEntity> roles;
+    private Set<RoleEntity> roles = new HashSet<>();
 
 }
